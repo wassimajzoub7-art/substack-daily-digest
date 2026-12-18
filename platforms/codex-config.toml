@@ -1,0 +1,6 @@
+# Add this block to ~/.codex/config.toml to connect the local Gmail MCP server.
+# Replace /ABSOLUTE/PATH/TO/substack-daily-digest with your clone path.
+
+[mcp_servers.substack_daily_digest_gmail]
+command = "node"
+args = ["/ABSOLUTE/PATH/TO/substack-daily-digest/mcp-server/dist/index.js"]

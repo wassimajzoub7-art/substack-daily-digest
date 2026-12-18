@@ -1,0 +1,24 @@
+{
+  "name": "substack-daily-digest-mcp",
+  "version": "1.1.0",
+  "description": "Local MCP server for fetching Substack newsletter posts from Gmail and sending a daily or weekly digest.",
+  "type": "module",
+  "bin": {
+    "substack-daily-digest-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test dist/*.test.js",
+    "init": "node dist/index.js init",
+    "auth": "node dist/index.js auth"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "googleapis": "^148.0.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "^5.8.2"
+  }
+}

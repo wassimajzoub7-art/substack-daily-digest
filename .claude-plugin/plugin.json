@@ -1,0 +1,6 @@
+{
+  "name": "substack-daily-digest",
+  "version": "1.1.0",
+  "description": "Checks Gmail for Substack newsletter posts (daily 24h or weekly 7d), filters noise, flags paywalled previews, estimates read time, and emails a clean digest.",
+  "skills": "./skills"
+}

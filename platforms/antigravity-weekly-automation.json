@@ -1,0 +1,13 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=America/New_York 0 19 * * 0",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Use the substack-digest skill in weekly mode to check my Gmail for Substack newsletter posts received in the last 7 days (excluding subscription receipts, welcome emails, login codes, and comment replies). If there are no new posts, do not send an email. Otherwise, group the posts by topic and email the weekly digest to my own address."
+  ],
+  "restart_policy": "always",
+  "display_name": "Weekly Substack Digest",
+  "description": "Every Sunday at 7:00 PM, checks Gmail for Substack newsletter posts from the last 7 days, groups them by topic, and emails a clean weekly digest."
+}

@@ -1,0 +1,13 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=America/New_York 0 19 * * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Use the substack-digest skill to check my Gmail for Substack newsletter posts received in the last 24 hours (excluding subscription receipts, welcome emails, login codes, and comment replies). If there are no new posts, do not send an email. Otherwise, email the daily digest to my own address."
+  ],
+  "restart_policy": "always",
+  "display_name": "Daily Substack Digest",
+  "description": "Every day at 7:00 PM, checks Gmail for Substack newsletter posts from the last 24 hours and emails a clean daily digest."
+}

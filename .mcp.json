@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "substack-daily-digest-gmail": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp-server/dist/index.js"]
+    }
+  }
+}
