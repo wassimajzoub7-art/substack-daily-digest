@@ -8,22 +8,20 @@ No coding or terminal is required.
 
 ## Quick Start (3 Steps, Under 2 Minutes)
 
-### 1. Download & Upload the Skill (Claude & Compatible Apps)
-1. **Download the skill file:** [Download substack-digest-skill.zip](https://github.com/wassimajzoub7-art/substack-daily-digest/releases/latest/download/substack-digest-skill.zip)
-2. **Upload it:** Go to **Customize > Skills > Upload a skill** and select `substack-digest-skill.zip`.
-3. **Run setup in chat:** Make sure your email connector (Gmail or Outlook) is turned on, then say:
-   > **"Set up my Substack digest"**
-   Answer 4 quick questions (Daily or Weekly, delivery time, favorite writers to pin, and optional inbox cleanup).
+### Step 1: Download the Skill
+**[Download substack-digest-skill.zip](https://github.com/wassimajzoub7-art/substack-daily-digest/releases/latest/download/substack-digest-skill.zip)**
 
-### 2. Antigravity
-1. Make sure your email plugin (such as Gmail) is connected.
-2. Open a new chat, paste this repository's link, and say:
-   > **"Install the Substack digest plugin from this link and set it up for me."**
-3. Answer the 4 quick setup questions in chat.
+### Step 2: Add It to Your AI App
+- **Claude (Claude.ai / Claude Desktop):** Go to **Customize > Skills > Upload a skill** and upload `substack-digest-skill.zip`.
+- **Antigravity:** Unzip `substack-digest-skill.zip` and add the `substack-digest` folder to **Customizations > Skills** (or drop it into `~/.gemini/config/skills/`).
+- **OpenAI Codex:** Unzip `substack-digest-skill.zip` and drop the `substack-digest` folder into `~/.codex/skills/`.
+- **ChatGPT (web/mobile):** Connect **Gmail** or **Outlook**, open **Tasks**, and paste a prompt from [platforms/chatgpt-task-prompt.md](platforms/chatgpt-task-prompt.md).
 
-### 3. ChatGPT (or OpenAI Codex)
-1. Connect **Gmail** or **Outlook** in ChatGPT settings.
-2. Open **Tasks**, choose Daily (7:00 PM) or Weekly (Sunday 7:00 PM), and paste the matching prompt from [platforms/chatgpt-task-prompt.md](platforms/chatgpt-task-prompt.md).
+### Step 3: Set It Up in Chat
+Make sure your email connector (Gmail, Outlook, or Apple Mail) is turned on, then open a new chat and say:
+> **"Set up my Substack digest"**
+
+Answer 4 quick questions (Daily or Weekly, delivery time, favorite writers to pin, and optional inbox cleanup) and you are done.
 
 ![Cross-Platform Setup](assets/screenshots/02-cross-platform-install.png)
 
