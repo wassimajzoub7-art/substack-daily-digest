@@ -3,13 +3,13 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { runInteractiveAuth } from "./auth.js";
-import { loadUserConfig } from "./config.js";
+import { loadUserConfig, saveUserConfig } from "./config.js";
 import {
   getUserProfile,
   listSubstackPosts,
   sendDigestEmail,
 } from "./gmail.js";
-import { runInitWizard } from "./init.js";
+import { buildCronExpression, runInitWizard } from "./init.js";
 import { generatePodcastAudio } from "./podcast.js";
 
 async function startMcpServer(): Promise<void> {
@@ -20,12 +20,50 @@ async function startMcpServer(): Promise<void> {
 
   server.tool(
     "substack_get_config",
-    "Return the user's saved Substack digest preferences (daily/weekly cadence, timezone, archive setting, VIP and excluded publications).",
+    "Return the user's saved Substack digest preferences (daily/weekly cadence, timezone, archive setting, VIP and excluded publications, and optional podcast settings).",
     {},
     async () => {
       const config = loadUserConfig();
       return {
         content: [{ type: "text", text: JSON.stringify(config, null, 2) }],
+      };
+    }
+  );
+
+  server.tool(
+    "substack_save_config",
+    "Save the user's Substack digest preferences directly from an in-app chat conversation (no terminal needed). Merges provided fields with existing defaults and returns the updated config plus the generated cron schedule.",
+    {
+      cadence: z.enum(["daily", "weekly"]).optional(),
+      timezone: z.string().min(1).optional(),
+      hour: z.number().int().min(0).max(23).optional(),
+      weekday: z.number().int().min(0).max(6).optional(),
+      archiveAfterDigest: z.boolean().optional(),
+      archiveLabel: z.string().min(1).optional(),
+      excludePublications: z.array(z.string()).optional(),
+      vipPublications: z.array(z.string()).optional(),
+      enablePodcast: z.boolean().optional(),
+      podcastStyle: z.enum(["solo", "two-host"]).optional(),
+      podcastProvider: z.enum(["auto", "gemini", "openai", "local"]).optional(),
+      attachPodcastToEmail: z.boolean().optional(),
+    },
+    async (updates) => {
+      const current = loadUserConfig();
+      const merged = {
+        ...current,
+        ...Object.fromEntries(
+          Object.entries(updates).filter(([, value]) => value !== undefined)
+        ),
+      };
+      saveUserConfig(merged);
+      const cron = buildCronExpression(merged);
+      return {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify({ saved: true, cron, config: merged }, null, 2),
+          },
+        ],
       };
     }
   );

@@ -1,11 +1,11 @@
-# ChatGPT Scheduled Task Prompt (Native Gmail Connector)
+# ChatGPT Scheduled Task Prompt (Any Connected Email: Gmail, Outlook, etc.)
 
-Connect **Gmail** in ChatGPT settings, open **Tasks** (or ask ChatGPT to schedule a recurring task), and paste either the **Daily** or **Weekly** prompt below.
+Connect **Gmail** or **Outlook** in ChatGPT settings, open **Tasks** (or ask ChatGPT to schedule a recurring task), and paste either the **Daily** or **Weekly** prompt below.
 
 ## Option A: Daily (7:00 PM every day)
 
 ```text
-Every day at 7:00 PM, check my Gmail for all Substack newsletter posts received in the last 24 hours (search for emails from substack.com, excluding subscription receipts, welcome emails, login codes, and comment replies).
+Every day at 7:00 PM, check my connected email inbox for all Substack newsletter posts received in the last 24 hours (search for emails from substack.com, excluding subscription receipts, welcome emails, login codes, comment replies, Substack Chat threads, and Substack platform promos from on+@substack.com).
 
 If there are no new posts, do not send an email.
 
@@ -25,7 +25,7 @@ Keep the tone concise, scannable, and objective.
 ## Option B: Weekly (Sunday at 7:00 PM)
 
 ```text
-Every Sunday at 7:00 PM, check my Gmail for all Substack newsletter posts received in the last 7 days (search for emails from substack.com, excluding subscription receipts, welcome emails, login codes, and comment replies).
+Every Sunday at 7:00 PM, check my connected email inbox for all Substack newsletter posts received in the last 7 days (search for emails from substack.com, excluding subscription receipts, welcome emails, login codes, comment replies, Substack Chat threads, and Substack platform promos from on+@substack.com).
 
 If there are no new posts, do not send an email.
 

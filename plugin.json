@@ -2,11 +2,11 @@
   "name": "substack-daily-digest",
   "displayName": "Substack Digest (Daily & Weekly)",
   "version": "1.1.0",
-  "description": "Checks Gmail for Substack newsletter posts (daily 24h or weekly 7d), filters noise, flags paywalled previews, estimates read time, and emails a clean digest.",
+  "description": "Checks your connected email inbox (Gmail, Outlook, or any email connector) for Substack posts (daily 24h or weekly 7d), filters noise, flags paywalled previews, and emails a clean digest.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Generate and email my daily Substack digest for the last 24 hours",
-    "Generate and email my weekly Substack digest grouped by topic",
-    "Preview today's Substack newsletter posts without sending or archiving"
+    "Set up my daily or weekly Substack digest in chat",
+    "Preview my Substack newsletter posts from the last 24 hours",
+    "Generate and email my weekly Substack digest grouped by topic"
   ]
 }

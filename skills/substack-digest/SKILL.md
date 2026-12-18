@@ -1,39 +1,63 @@
 ---
 name: substack-digest
 description: >-
-  Check Gmail for Substack newsletter posts received in the last 24 hours
-  (daily mode) or last 7 days (weekly mode), filter out receipts, welcome
-  emails, login codes, and comment replies, flag paywalled previews, and send a
-  concise digest email to the user's own inbox. Use when asked to run, preview,
-  or schedule a daily or weekly Substack digest.
+  Set up and run a daily (24h) or weekly (7d) Substack newsletter digest from
+  any connected email inbox (Gmail, Outlook, Apple Mail, or any email
+  connector/MCP). Guides first-time setup directly in chat, filters out
+  receipts, welcome emails, login codes, comment replies, and platform promos,
+  flags paywalled previews, and emails a scannable digest (plus optional
+  opt-in audio podcast) to the user's own inbox.
 ---
 
 # Substack Digest (Daily & Weekly)
 
-Read Substack newsletter posts received in Gmail over the last 24 hours (daily)
-or 7 days (weekly), filter out transactional and social noise, and send a
-single scannable digest email to the user's own address.
+Read Substack newsletter posts received in the user's connected email inbox
+over the last 24 hours (daily) or 7 days (weekly), filter out transactional
+and social noise, and send a single scannable digest email to the user's own
+address.
 
-## Step 1: Pick Cadence & Gmail Tool
+## First-Run Conversational Setup (In-App, No Terminal Required)
+
+When the user asks to **set up**, **configure**, or **schedule** their Substack
+digest for the first time, walk them through setup right inside the chat with
+4 short questions (skip any they already answered):
+
+1. **Cadence & time:** Daily (every evening, e.g. 7:00 PM) or Weekly (e.g.
+   Sunday 7:00 PM), plus their timezone.
+2. **VIP or excluded publications (optional):** Any favorite writers to pin at
+   the top, or noisy newsletters to skip.
+3. **Inbox cleanup (optional):** Keep processed newsletters untouched (default),
+   or label (`Substack-Digested`) and archive them out of the Inbox.
+4. **Optional audio briefing (opt-in, off by default):** Written email only
+   (default), or attach a 2 to 4 minute solo or two-host audio briefing (needs
+   `GEMINI_API_KEY` or `OPENAI_API_KEY` when using the local MCP server).
+
+Save their choices:
+- If the bundled MCP server (`substack-daily-digest-gmail`) is connected, call
+  `substack_save_config` with their choices and return the generated schedule.
+- Otherwise (when using a native email connector in Antigravity, Claude, or
+  ChatGPT), embed their chosen preferences directly into their scheduled
+  automation or recurring task prompt and offer to run a quick **preview**
+  (without sending an email) right away.
+
+## Step 1: Pick Cadence & Available Email Connector
 
 Determine the cadence from the user's request (`daily` = 24 hours, `weekly` = 7
 days). If unspecified, check `substack_get_config` (when using the bundled MCP
 server) or default to `daily`.
 
-Use whichever Gmail tool is available, in this order:
+Use whichever email tool or connector is already available in the environment,
+in this order:
 
-1. **Bundled MCP server (`substack-daily-digest-gmail`)**: Call
-   `substack_list_posts` (passing `cadence: "daily"` or `"weekly"`). It
-   automatically excludes noise and previously digested emails, pins VIP
-   publications to the top, flags paywalled previews (`isPaywalled`), estimates
-   read time (`estimatedReadMinutes`), and extracts canonical Substack URLs.
-2. **Native Gmail CLI or plugin** (such as Antigravity's `gmail` CLI): Search
-   with `from:substack.com newer_than:1d` (daily) or
-   `from:substack.com newer_than:7d` (weekly), read each matching message, and
-   send the digest to the authenticated user's own address.
-3. **Platform Gmail connector** (Claude Gmail connector or ChatGPT Gmail
-   connector): Search Gmail for `from:substack.com` within the chosen window,
-   apply the exclusion rules below, and send or draft the digest.
+1. **Bundled MCP server (`substack-daily-digest-gmail`)** (when connected):
+   Call `substack_list_posts` (passing `cadence: "daily"` or `"weekly"`). It
+   automatically filters noise and duplicates, pins VIP publications, flags
+   paywalled previews, estimates read time, and extracts canonical URLs.
+2. **Any connected native email connector, plugin, or MCP** (Gmail, Outlook /
+   Microsoft 365, Apple Mail, Fastmail, or custom email MCP): Search for emails
+   from sender domain `substack.com` received in the last 24 hours (daily) or
+   7 days (weekly), read each matching message, apply the exclusion rules
+   below, and send or draft the digest to the user's own email address.
 
 ## Step 2: Filter Out Non-Newsletter Emails
 
@@ -42,8 +66,10 @@ Keep **only** actual Substack newsletter posts. Exclude all of the following:
 - Subscription receipts, billing confirmations, renewals, or payment failures
 - Welcome emails ("Welcome to ...", "Thanks for subscribing")
 - Login codes, magic sign-in links, or account security notices
-- Comment replies, mentions, likes, restacks, or subscriber notifications
-- Substack app promos or weekly recommendation roundups from Substack itself
+- Comment replies, mentions, likes, restacks, subscriber notifications, and
+  Substack Chat thread alerts ("New thread from ...")
+- Substack platform emails (`on+*@substack.com`, `no-reply@substack.com`,
+  `notifications@substack.com`, `hello@substack.com`, `digest@substack.com`)
 
 ## Step 3: Handle Empty Runs
 
@@ -57,7 +83,7 @@ If **zero** qualifying new Substack newsletter posts arrived in the window:
 Keep the tone concise, scannable, and objective. Use plain language and avoid
 filler.
 
-- **Recipient**: The user's own Gmail address.
+- **Recipient**: The user's own email address.
 - **Subject**:
   - Daily: `Daily Substack Digest - [Today's Date]` (e.g., `Daily Substack Digest - December 18, 2026`)
   - Weekly: `Weekly Substack Digest - [Date Range]` (e.g., `Weekly Substack Digest - Dec 12 - Dec 18, 2026`)
@@ -73,7 +99,8 @@ filler.
      - **3 to 4 bullet points** summarizing the core arguments, insights, or news
        (do not pretend a paywalled preview is the full essay)
      - **1 notable takeaway or quote** (include only when applicable)
-     - **Direct link** to read the full post on Substack
+     - **Direct link** to read the full post on Substack (stripped of tracking
+       parameters)
 
 ## Step 5: Optional Audio Podcast (Opt-In Only)
 
@@ -100,10 +127,8 @@ otherwise.
 
 - If the user asked to **preview** or **dry-run**, display the digest in chat
   and do not send an email or archive messages.
-- Otherwise, send the digest email using `substack_send_digest` (passing
-  `cadence`, `digestedMessageIds`, `audioAttachmentPath` if generated, and any
-  `topic`, `isPaywalled`, `isVip`, and `estimatedReadMinutes` fields so the
-  server records deduplication state and optionally labels and archives
-  processed emails) or the platform's Gmail send tool. Confirm how many posts
-  were included, whether an audio briefing was attached, and whether inbox
-  archiving ran.
+- Otherwise, send the digest email to the user's own address using
+  `substack_send_digest` (when the bundled MCP server is connected) or their
+  connected email tool (sending directly, or creating a draft if their
+  connector is draft-only). Confirm how many posts were included, whether an
+  audio briefing was attached, and whether inbox archiving ran.

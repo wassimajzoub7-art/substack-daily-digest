@@ -1,11 +1,11 @@
-# Claude.ai / Claude Desktop Prompt (Native Gmail Connector)
+# Claude.ai / Claude Desktop Prompt (Any Connected Email: Gmail, Outlook, etc.)
 
-Enable the built-in **Gmail** connector in Claude settings, then pick either the **Daily** or **Weekly** prompt below (or schedule it as a recurring task).
+Enable your **Gmail** or **Outlook / Microsoft 365** connector in Claude settings, then pick either the **Daily** or **Weekly** prompt below (or ask Claude in chat: *"Set up my Substack digest"*).
 
 ## Option A: Daily (last 24 hours)
 
 ```text
-Check my Gmail for all Substack newsletter posts received in the last 24 hours (search for emails from substack.com, excluding subscription receipts, welcome emails, login codes, and comment replies).
+Check my connected email inbox for all Substack newsletter posts received in the last 24 hours (search for emails from substack.com, excluding subscription receipts, welcome emails, login codes, comment replies, Substack Chat threads, and Substack platform promos from on+@substack.com).
 
 If there are no new posts, stop and do not send an email.
 
@@ -25,7 +25,7 @@ Keep the tone concise, scannable, and objective.
 ## Option B: Weekly (last 7 days, grouped by topic)
 
 ```text
-Check my Gmail for all Substack newsletter posts received in the last 7 days (search for emails from substack.com, excluding subscription receipts, welcome emails, login codes, and comment replies).
+Check my connected email inbox for all Substack newsletter posts received in the last 7 days (search for emails from substack.com, excluding subscription receipts, welcome emails, login codes, comment replies, Substack Chat threads, and Substack platform promos from on+@substack.com).
 
 If there are no new posts, stop and do not send an email.
 
