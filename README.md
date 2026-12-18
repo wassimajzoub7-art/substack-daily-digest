@@ -74,3 +74,7 @@ Most people do not need this section. Use it only if you run a terminal client (
 cd mcp-server
 npm test
 ```
+
+## Disclaimer
+
+This is an independent, open-source personal productivity tool. It is not affiliated with, sponsored by, or endorsed by Substack, Google, Anthropic, or OpenAI. It is designed strictly for summarizing newsletters you personally subscribe to and receive in your own inbox, and should not be used to bypass paywalls or redistribute paid publications to others.

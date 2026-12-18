@@ -3,7 +3,6 @@
   "displayName": "Substack Digest (Daily & Weekly)",
   "version": "1.1.0",
   "description": "Checks your connected email inbox (Gmail, Outlook, or any email connector) for Substack posts (daily 24h or weekly 7d), filters noise, flags paywalled previews, and emails a clean digest.",
-  "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Set up my daily or weekly Substack digest in chat",
     "Preview my Substack newsletter posts from the last 24 hours",
