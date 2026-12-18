@@ -1,6 +1,6 @@
 # Substack Digest (Daily or Weekly)
 
-Turn your Substack newsletters into **one clean daily or weekly email** using the AI app and email inbox you already have (**Antigravity**, **Claude**, or **ChatGPT** with **Gmail**, **Outlook**, or **Apple Mail**).
+Turn your Substack newsletters into **one clean daily or weekly email** using the AI app and email inbox you already have (**Claude**, **Antigravity**, or **OpenAI Codex** with **Gmail**, **Outlook**, or **Apple Mail**).
 
 No coding or terminal is required.
 
@@ -15,7 +15,6 @@ No coding or terminal is required.
 - **Claude (Claude.ai / Claude Desktop):** Go to **Customize > Skills > Upload a skill** and upload `substack-digest-skill.zip`.
 - **Antigravity:** Unzip `substack-digest-skill.zip` and add the `substack-digest` folder to **Customizations > Skills** (or drop it into `~/.gemini/config/skills/`).
 - **OpenAI Codex:** Unzip `substack-digest-skill.zip` and drop the `substack-digest` folder into `~/.codex/skills/`.
-- **ChatGPT (web/mobile):** Connect **Gmail** or **Outlook**, open **Tasks**, and paste a prompt from [platforms/chatgpt-task-prompt.md](platforms/chatgpt-task-prompt.md).
 
 ### Step 3: Set It Up in Chat
 Make sure your email connector (Gmail, Outlook, or Apple Mail) is turned on, then open a new chat and say:
