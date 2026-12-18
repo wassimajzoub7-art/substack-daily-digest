@@ -6,22 +6,22 @@ No coding or terminal is required.
 
 ![In-App Chat Setup](assets/screenshots/01-setup-wizard.png)
 
-## Quick Start (Under 2 Minutes, No Terminal)
+## Quick Start (3 Steps, Under 2 Minutes)
 
-Pick the AI app you already use:
+### 1. Download & Upload the Skill (Claude & Compatible Apps)
+1. **Download the skill file:** [Download substack-digest-skill.zip](https://github.com/wassimajzoub7-art/substack-daily-digest/releases/latest/download/substack-digest-skill.zip)
+2. **Upload it:** Go to **Customize > Skills > Upload a skill** and select `substack-digest-skill.zip`.
+3. **Run setup in chat:** Make sure your email connector (Gmail or Outlook) is turned on, then say:
+   > **"Set up my Substack digest"**
+   Answer 4 quick questions (Daily or Weekly, delivery time, favorite writers to pin, and optional inbox cleanup).
 
-### Antigravity
+### 2. Antigravity
 1. Make sure your email plugin (such as Gmail) is connected.
 2. Open a new chat, paste this repository's link, and say:
    > **"Install the Substack digest plugin from this link and set it up for me."**
-3. Answer 4 quick questions in chat (Daily or Weekly, delivery time, favorite writers to pin at the top, and whether you want an optional audio briefing).
+3. Answer the 4 quick setup questions in chat.
 
-### Claude (Claude.ai, Claude Desktop, or Claude Code)
-1. Turn on your **Gmail** or **Outlook** connector in Claude settings.
-2. Open [platforms/claude-prompt.md](platforms/claude-prompt.md), copy the **Daily** or **Weekly** prompt, and paste it into Claude (or schedule it as a recurring task).
-3. *(Claude Code users)* Paste this link in chat and ask Claude to install the plugin.
-
-### ChatGPT (or OpenAI Codex)
+### 3. ChatGPT (or OpenAI Codex)
 1. Connect **Gmail** or **Outlook** in ChatGPT settings.
 2. Open **Tasks**, choose Daily (7:00 PM) or Weekly (Sunday 7:00 PM), and paste the matching prompt from [platforms/chatgpt-task-prompt.md](platforms/chatgpt-task-prompt.md).
 
